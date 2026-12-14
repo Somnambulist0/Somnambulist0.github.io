@@ -106,7 +106,7 @@ const CONFIG = {
                 pdf: "https://arxiv.org/abs/2610.13300",
                 project: "https://jingchengni.com/sonic-amg/"
             },
-            tldr: "Sonic-AMG generates full-body reactions as audio arrives, cutting estimated response latency from 10.9 s (MOSPA) to 193 ms on an RTX A6000.",
+            tldr: "Sonic-AMG generates full-body reactions to streaming audio in real time by using each predicted pose to update the sound source’s position relative to the body.",
             abstract: "Sonic-AMG generates human motion as sounds arrive, without access to future audio. The model represents what a person hears separately from where the sound originates relative to their body. As the person moves, spatial feedback updates the direction and distance of each source. During training, the model practices continuing from its own predictions so it can respond consistently over longer sequences."
         },
         {
@@ -118,7 +118,7 @@ const CONFIG = {
                 pdf: "https://arxiv.org/abs/2611.29850",
                 project: "https://adonis-galaxy.github.io/Ego2Wrist/"
             },
-            tldr: "One head camera, two synthesized wrist views. Ego2Wrist uses hand-centric cross-view consistency to learn from its own predictions.",
+            tldr: "Ego2Wrist synthesizes both wrist views from egocentric video and uses hand-centric cross-view consistency to bootstrap further training on unpaired footage.",
             abstract: "Ego2Wrist predicts what cameras on both wrists would see from a head-mounted video and a description of the task. We train the model on roughly 940 hours of synchronized recordings. To learn from videos recorded without wrist cameras, we compare the generated views with the hands visible in the original footage. Using the most consistent examples for further training improves the model over three successive rounds."
         },
         {
@@ -131,7 +131,7 @@ const CONFIG = {
                 code: "https://github.com/Hongyang-Du/FuseLift",
                 project: "https://hongyang-du.github.io/FuseLift/"
             },
-            tldr: "Moving diffusion just one layer into a frozen decoder yields 0.984 guided gFID on ImageNet-256 with identical reconstructions.",
+            tldr: "A mismatch between encoder and decoder geometry helps explain why sharper reconstructions can yield worse samples. Aligning diffusion with the decoder narrows this gap.",
             abstract: "Combining features from several encoder layers helps autoencoders reconstruct fine details, yet diffusion models often generate worse images with those same features. We trace this gap to how strongly the decoder amplifies small errors in certain directions. FuseReg makes the decoder less sensitive to these errors. FuseLift instead changes the coordinates used for diffusion, preserving reconstruction quality while achieving a gFID of 0.984 on ImageNet-256 after 80 epochs."
         },
         {
@@ -144,7 +144,7 @@ const CONFIG = {
                 code: "https://github.com/Adonis-galaxy/RuleSmith",
                 project: "https://adonis-galaxy.github.io/RuleSmith-website/"
             },
-            tldr: "LLM self-play and Bayesian optimization balance two asymmetric factions in CivMini, yielding a 47.6%–52.4% win split over 500 games.",
+            tldr: "RuleSmith uses LLM self-play to guide Bayesian optimization of game rules, balancing asymmetric factions without training game-specific agents.",
             abstract: "Game balancing is a longstanding challenge requiring repeated playtesting, expert intuition, and extensive manual tuning. We introduce RuleSmith, a framework that couples multi-agent LLM self-play with surrogate-based optimization over a parameterized rule space. As a proof of concept, we build CivMini, a simplified civilization-style game with two asymmetric factions governed by 12 tunable parameters. LLM agents interpret textual rulebooks and game states to propose actions that are validated by the game engine, yielding noisy estimates of faction win rates. Our primary implementation uses Gaussian-process Bayesian optimization with Expected-Improvement-based adaptive sampling to allocate more evaluation games to promising candidates. RuleSmith consistently finds near-balanced configurations: three independent optimization runs reach near-even empirical win rates in independent 200- and 300-game evaluations, and additional experiments with NTBEA and TPE show that the same self-play interface supports different search components. Cross-model evaluations and small human studies provide preliminary evidence of transfer across player populations. RuleSmith produces interpretable numerical rule adjustments without task-specific policy training."
         },
         {
@@ -171,7 +171,7 @@ const CONFIG = {
                 code: "https://github.com/Hongyang-Du/VideoGPA",
                 project: "https://hongyang-du.github.io/VideoGPA-Website/"
             },
-            tldr: "With just 2,550 video pairs ranked by reprojection error, VideoGPA improves 3D consistency in CogVideoX without human preference labels.",
+            tldr: "VideoGPA ranks videos by how well a reconstructed 3D scene explains each frame, teaching video generators to preserve scene geometry without human labels.",
             abstract: "While recent video diffusion models (VDMs) produce visually impressive results, they fundamentally struggle to maintain 3D structural consistency, often resulting in object deformation or spatial drift. We hypothesize that these failures arise because standard denoising objectives lack explicit incentives for geometric coherence. To address this, we introduce VideoGPA (Video Geometric Preference Alignment), a data-efficient self-supervised framework that leverages a geometry foundation model to automatically derive dense preference signals that guide VDMs via Direct Preference Optimization (DPO). This approach effectively steers the generative distribution toward inherent 3D consistency without requiring human annotations. VideoGPA significantly enhances temporal stability, physical plausibility, and motion coherence using minimal preference pairs, consistently outperforming state-of-the-art baselines in extensive experiments."
         },
         {
@@ -184,7 +184,7 @@ const CONFIG = {
                 // code: "#",
                 // project: "#"
             },
-            tldr: "HOMER propagates edits from a few key views via homographies, cutting NeRF object removal time from 100 minutes (SPIn-NeRF) to 20.",
+            tldr: "HOMER turns an object selection in one view into a consistent 3D edit by inpainting a few key views and propagating the results with homographies.",
             abstract: "3D object removal is an important sub-task in 3D scene editing, with broad applications in scene understanding, augmented reality, and robotics. However, existing methods struggle to achieve a desirable balance among consistency, usability, and computational efficiency in multi-view settings. These limitations are primarily due to unintuitive user interaction in the source view, inefficient multi-view object mask generation, computationally expensive inpainting procedures, and a lack of applicability across different radiance field representations. To address these challenges, we propose a novel pipeline that improves the quality and efficiency of multi-view object mask generation and inpainting. Our method introduces an intuitive region-based interaction mechanism in the source view and eliminates the need for camera poses or extra model training. Our lightweight HoMM module is employed to achieve high-quality multi-view mask propagation with enhanced efficiency. In the inpainting stage, we further reduce computational costs by performing inpainting only on selected key views and propagating the results to other views via homography-based mapping. Our pipeline is compatible with a variety of radiance field frameworks, including NeRF and 3D Gaussian Splatting, demonstrating improved generalizability and practicality in real-world scenarios. Additionally, we present a new 3D multi-object removal dataset with greater object diversity and viewpoint variation than existing datasets. Experiments on public benchmarks and our proposed dataset show that our method achieves state-of-the-art performance while reducing runtime to one-fifth of that required by leading baselines."
         },
         {
@@ -196,7 +196,7 @@ const CONFIG = {
                 pdf: "https://arxiv.org/abs/2511.14113",
                 // code: "#"
             },
-            tldr: "Every training portrait shows someone wearing sunglasses. Coffee uses a text regularizer to learn the style without copying the accessory.",
+            tldr: "Coffee uses language to separate target concepts from unwanted attributes during diffusion fine-tuning, even when they always appear together.",
             abstract: "Text-to-image diffusion models can generate diverse content with flexible prompts, which makes them well-suited for customization through fine-tuning with a small amount of user-provided data. However, controllable fine-tuning that prevents models from learning undesired concepts present in the fine-tuning data, and from entangling those concepts with user prompts, remains an open challenge. It is crucial for downstream tasks like bias mitigation, preventing malicious adaptation, attribute disentanglement, and generalizable fine-tuning of diffusion policy. We propose Coffee that allows using language to specify undesired concepts to regularize the adaptation process. The crux of our method lies in keeping the embeddings of the user prompt from aligning with undesired concepts. Crucially, Coffee requires no additional training and enables flexible modification of undesired concepts by modifying textual descriptions. We evaluate Coffee by fine-tuning on images associated with user prompts paired with undesired concepts. Experimental results demonstrate that Coffee can prevent text-to-image models from learning specified undesired concepts during fine-tuning and outperforms existing methods. Code will be released upon acceptance."
         }
     ],
