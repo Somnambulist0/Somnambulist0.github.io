@@ -218,7 +218,8 @@ function renderResearch() {
                     <h3 class="text-base sm:text-lg font-bold text-theme-text mb-2 leading-tight">
                         <a href="${research.links.pdf || '#'}" class="hover:text-theme-primary transition">${research.title}</a>
                     </h3>
-                    <p class="text-theme-subtext text-xs sm:text-sm mb-3 leading-relaxed">${research.authors}</p>
+                    <p class="text-theme-subtext text-xs sm:text-sm mb-2 leading-snug">${research.authors}</p>
+                    ${research.tldr ? `<p class="mb-3 text-sm leading-snug text-theme-text"><span class="font-semibold text-theme-primary mr-1">TL;DR</span> ${research.tldr}</p>` : ''}
                     <div class="flex flex-wrap items-center gap-2 sm:gap-4">
                         ${statusTags}
                         ${linksHTML}
