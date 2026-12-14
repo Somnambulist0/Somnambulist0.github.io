@@ -34,6 +34,13 @@ const CONFIG = {
     // 新闻动态
     news: [
         {
+            date: "2026.11",
+            category: "Research",
+            categoryColor: "bg-blue-50 text-blue-600 border-blue-100",
+            content: "Paper <a href='https://adonis-galaxy.github.io/RuleSmith-website/' class='link-pro'>RuleSmith</a> has been accepted at NeurIPS 2026!",
+            highlight: true
+        },
+        {
             date: "2026.05",
             category: "Work",
             categoryColor: "bg-gray-100 text-gray-600 border-gray-200",
@@ -90,6 +97,41 @@ const CONFIG = {
 
     // 研究内容
     Research: [
+        {
+            title: "Ego2Wrist: Bootstrapping Wrist-View Synthesis from Egocentric Video",
+            authors: "Ziyao Zeng, Xiatao Sun, Hao Wang, Ziyu Guo, Youheng Yao, <strong>Jingcheng Ni</strong>, Shenyuan Gao, Fengyu Yang, Renrui Zhang, Bangya Liu, Daniel Rakita",
+            image: "./images/ego2wrist.png",
+            status: "arXiv 2026",
+            links: {
+                pdf: "https://arxiv.org/abs/2611.29850",
+                project: "https://adonis-galaxy.github.io/Ego2Wrist/"
+            },
+            abstract: "Ego2Wrist predicts what cameras on both wrists would see from a head-mounted video and a description of the task. We train the model on roughly 940 hours of synchronized recordings. To learn from videos recorded without wrist cameras, we compare the generated views with the hands visible in the original footage. Using the most consistent examples for further training improves the model over three successive rounds."
+        },
+        {
+            title: "Rethinking the Reconstruction–Generation Gap in Representation Autoencoders",
+            authors: "Hongyang Du*, Yunfei Xie*, Junjie Ye*, Jiawei Yang, Xiaoyan Cong, Haodong Zhang, Yongchao Huang, Haiyu Wu, Zongxia Li, Shihang Gui, Dawei Liu, Runhao Li, <strong>Jingcheng Ni</strong>, Chen Wei, Randall Balestriero, Yue Wang",
+            image: "./images/fuselift.png",
+            status: "arXiv 2026",
+            links: {
+                pdf: "https://arxiv.org/abs/2609.31620",
+                code: "https://github.com/Hongyang-Du/FuseLift",
+                project: "https://hongyang-du.github.io/FuseLift/"
+            },
+            abstract: "Combining features from several encoder layers helps autoencoders reconstruct fine details, yet diffusion models often generate worse images with those same features. We trace this gap to how strongly the decoder amplifies small errors in certain directions. FuseReg makes the decoder less sensitive to these errors. FuseLift instead changes the coordinates used for diffusion, preserving reconstruction quality while achieving a gFID of 0.984 on ImageNet-256 after 80 epochs."
+        },
+        {
+            title: "RuleSmith: Multi-Agent LLMs for Automated Game Balancing",
+            authors: "Ziyao Zeng, Hao Wang, Chen Liu, Youheng Yao, <strong>Jingcheng Ni</strong>, Tianyu Liu, Xiatao Sun, Fengyu Yang, Chenyu You, Xiaofeng Liu, Daniel Rakita, Ronald R. Coifman, Yuval Kluger, Zhiwen Fan",
+            image: "./images/rulesmith.png",
+            status: "NeurIPS 2026",
+            links: {
+                pdf: "https://arxiv.org/abs/2602.06232",
+                code: "https://github.com/Adonis-galaxy/RuleSmith",
+                project: "https://adonis-galaxy.github.io/RuleSmith-website/"
+            },
+            abstract: "Game balancing is a longstanding challenge requiring repeated playtesting, expert intuition, and extensive manual tuning. We introduce RuleSmith, a framework that couples multi-agent LLM self-play with surrogate-based optimization over a parameterized rule space. As a proof of concept, we build CivMini, a simplified civilization-style game with two asymmetric factions governed by 12 tunable parameters. LLM agents interpret textual rulebooks and game states to propose actions that are validated by the game engine, yielding noisy estimates of faction win rates. Our primary implementation uses Gaussian-process Bayesian optimization with Expected-Improvement-based adaptive sampling to allocate more evaluation games to promising candidates. RuleSmith consistently finds near-balanced configurations: three independent optimization runs reach near-even empirical win rates in independent 200- and 300-game evaluations, and additional experiments with NTBEA and TPE show that the same self-play interface supports different search components. Cross-model evaluations and small human studies provide preliminary evidence of transfer across player populations. RuleSmith produces interpretable numerical rule adjustments without task-specific policy training."
+        },
         {
             title: "Iris: Integrating Language into Diffusion-based Monocular Depth Estimation",
             authors: "Ziyao Zeng*, <strong>Jingcheng Ni</strong>*, Daniel Wang, Patrick Rim, Younjoon Chung, Fengyu Yang, Byung-Woo Hong, Alex Wong",
@@ -191,8 +233,7 @@ const CONFIG = {
     education: [
         {
             startDate: "2025.08",
-            endDate: "2027.05",
-            expected: true,
+            endDate: "2026.12",
             degree: "MS in Computer Science",
             school: "Brown University"
         },
@@ -213,6 +254,6 @@ const CONFIG = {
     // 页脚
     footer: {
         copyright: "© 2026 Jingcheng Ni. All rights reserved.",
-        lastUpdated: "Last updated May 2026"
+        lastUpdated: "Last updated December 2026"
     }
 };
