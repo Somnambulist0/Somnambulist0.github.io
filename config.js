@@ -45,7 +45,7 @@ const CONFIG = {
             category: "Work",
             categoryColor: "bg-gray-100 text-gray-600 border-gray-200",
             content: "Excited to join <strong>Waymo</strong> as a Machine Learning Engineer Intern in Summer 2026. See you in Mountain View!",
-            highlight: true
+            highlight: false
         },
             {
             date: "2026.05",
