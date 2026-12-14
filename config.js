@@ -98,6 +98,17 @@ const CONFIG = {
     // 研究内容
     Research: [
         {
+            title: "Sonic-AMG: Streaming Human Motion Generation from Spatial Audio",
+            authors: "<strong>Jingcheng Ni</strong>, Zekun Li, Zhiyang Dou, Xiaoyan Cong, Ziyao Zeng, Hongyang Du, Randall Balestriero, Taku Komura, Srinath Sridhar",
+            image: "./images/sonic-amg.png",
+            status: "arXiv 2026",
+            links: {
+                pdf: "https://arxiv.org/abs/2610.13300",
+                project: "https://jingchengni.com/sonic-amg/"
+            },
+            abstract: "Sonic-AMG generates human motion as sounds arrive, without access to future audio. The model represents what a person hears separately from where the sound originates relative to their body. As the person moves, spatial feedback updates the direction and distance of each source. During training, the model practices continuing from its own predictions so it can respond consistently over longer sequences."
+        },
+        {
             title: "Ego2Wrist: Bootstrapping Wrist-View Synthesis from Egocentric Video",
             authors: "Ziyao Zeng, Xiatao Sun, Hao Wang, Ziyu Guo, Youheng Yao, <strong>Jingcheng Ni</strong>, Shenyuan Gao, Fengyu Yang, Renrui Zhang, Bangya Liu, Daniel Rakita",
             image: "./images/ego2wrist.png",
