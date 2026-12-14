@@ -11,7 +11,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     
     <script src="./config.js?v=f06af5a-may"></script>
-    <script src="./render.js"></script>
+    <script src="./render.js?v=a3ec516780a6"></script>
     
     <script>
         tailwind.config = {
@@ -114,38 +114,10 @@
             box-shadow: 0 4px 20px rgba(0,0,0,0.04);
         }
 
-        /* Abstract 动画 */
-        details > summary { list-style: none; cursor: pointer; }
-        details > summary::-webkit-details-marker { display: none; }
-        details[open] summary ~ * { animation: sweep .2s ease-in-out; }
-        @keyframes sweep { 0% {opacity: 0; transform: translateY(-5px)} 100% {opacity: 1; transform: translateY(0)} }
-        
-        /* Research 图片响应式修复 */
-        #Research {
-            max-width: 100%;
-            overflow: hidden;
-        }
-        #Research .paper-card {
-            max-width: 100%;
-            overflow: hidden;
-            width: 100%;
-        }
-        #Research .paper-card img {
-            max-width: 100% !important;
-            width: 100% !important;
-            height: auto !important;
-            object-fit: contain;
-            display: block;
-        }
-        #Research .paper-card > div {
-            max-width: 100%;
-            overflow: hidden;
-            width: 100%;
-        }
-        #Research .paper-card > div > div:first-child {
-            max-width: 100%;
-            width: 100%;
-            overflow: hidden;
+        @media (min-width: 768px) {
+            .paper-card {
+                grid-template-columns: 30% minmax(0, 1fr);
+            }
         }
     </style>
 </head>
@@ -220,7 +192,7 @@
             <p class="text-theme-subtext text-sm mb-3 leading-relaxed">
                 * Equally Contribution
             </p>
-            <div class="space-y-6 w-full">
+            <div class="paper-list space-y-3 w-full">
                 <!-- 出版物内容将由 render.js 动态填充 -->
             </div>
         </section>

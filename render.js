@@ -199,7 +199,7 @@ function renderNews() {
 
 // 渲染研究内容
 function renderResearch() {
-    const researchContainer = document.querySelector('#Research .space-y-6');
+    const researchContainer = document.querySelector('#Research .paper-list');
     if (!researchContainer || !CONFIG.Research) return;
     
     researchContainer.innerHTML = CONFIG.Research.map(research => {
@@ -212,34 +212,19 @@ function renderResearch() {
             .join('');
         
         return `
-            <div class="bg-white px-3 sm:px-4 pt-2 pb-4 rounded-xl paper-card hover:bg-theme-surface/50 w-full overflow-hidden" style="max-width: 100%; box-sizing: border-box;">
-                <div class="flex flex-col gap-3 w-full" style="max-width: 100%; box-sizing: border-box;">
-                    <div class="w-full flex items-center justify-center overflow-hidden" style="max-width: 100%; width: 100%; box-sizing: border-box;">
-                        <img src="${research.image}" class="w-full h-auto max-h-64 object-contain transition duration-500" style="max-width: 100% !important; width: 100% !important; height: auto !important; display: block; box-sizing: border-box;">
-                    </div>
-                    <div class="w-full min-w-0" style="max-width: 100%; box-sizing: border-box;">
-                        <h3 class="text-base sm:text-lg font-bold text-theme-text mb-2 leading-tight break-words">
-                            <a href="${research.links.pdf || '#'}" class="hover:text-theme-primary transition">${research.title}</a>
-                        </h3>
-                        <p class="text-theme-subtext text-xs sm:text-sm mb-3 leading-relaxed break-words">
-                            ${research.authors}
-                        </p>
-                        <div class="flex flex-wrap items-center gap-2 sm:gap-4 mb-4">
-                            ${statusTags}
-                            ${linksHTML}
-                        </div>
-                        <details class="group/abstract">
-                            <summary class="text-xs font-bold text-theme-primary cursor-pointer select-none flex items-center gap-1 hover:opacity-80 mb-2">
-                                <span>Abstract</span>
-                                <svg class="w-3 h-3 group-open/abstract:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
-                            </summary>
-                            <div class="text-sm text-theme-text/80 bg-theme-surface p-3 rounded border border-theme-border leading-relaxed">
-                                ${research.abstract}
-                            </div>
-                        </details>
+            <article class="paper-card grid items-center gap-3 md:gap-6 px-3 py-3 sm:px-4 rounded-xl bg-white hover:bg-theme-surface/50">
+                <img src="${research.image}" alt="" class="w-full h-auto max-h-44 md:h-36 object-contain">
+                <div class="min-w-0 break-words">
+                    <h3 class="text-base sm:text-lg font-bold text-theme-text mb-2 leading-tight">
+                        <a href="${research.links.pdf || '#'}" class="hover:text-theme-primary transition">${research.title}</a>
+                    </h3>
+                    <p class="text-theme-subtext text-xs sm:text-sm mb-3 leading-relaxed">${research.authors}</p>
+                    <div class="flex flex-wrap items-center gap-2 sm:gap-4">
+                        ${statusTags}
+                        ${linksHTML}
                     </div>
                 </div>
-            </div>
+            </article>
         `;
     }).join('');
 }
