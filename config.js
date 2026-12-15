@@ -106,7 +106,7 @@ const CONFIG = {
                 pdf: "https://arxiv.org/abs/2610.13300",
                 project: "https://jingchengni.com/sonic-amg/"
             },
-            tldr: "Sonic-AMG generates full-body reactions to streaming audio in real time by using each predicted pose to update the sound source’s position relative to the body.",
+            tldr: "Sonic-AMG generates human motion in real time from streaming spatial audio. Rehearsal training uses short self-rollouts to narrow the gap between teacher forcing and autoregressive inference.",
             abstract: "Sonic-AMG generates human motion as sounds arrive, without access to future audio. The model represents what a person hears separately from where the sound originates relative to their body. As the person moves, spatial feedback updates the direction and distance of each source. During training, the model practices continuing from its own predictions so it can respond consistently over longer sequences."
         },
         {
