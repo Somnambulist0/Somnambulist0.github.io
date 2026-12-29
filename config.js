@@ -6,7 +6,7 @@ const CONFIG = {
         shortName: "J.Ni",
         title: "Researcher",
         bio: [
-            "I am a Master's student in Computer Science at <a href='https://www.brown.edu/' class='link-pro'>Brown University</a>.",
+            "I am a Master's student in Computer Science at <a href='https://www.brown.edu/' class='link-pro'>Brown University</a>, where I collaborated with Prof. Srinath Sridhar and Prof. Randall Balestriero.",
             "During this summer (2026), I am interning at <a href='https://waymo.com/' class='link-pro'>Waymo</a> as a Machine Learning Engineer on the Perception team, working on world models for autonomous driving.",
             "Previously, I completed my undergraduate studies with distinction in Computer Science at <a href='https://undergraduate.bulletins.duke.edu/allprograms/dukekunshanprogram' class='link-pro'>Duke Kunshan University</a> and <a href='https://www.duke.edu/' class='link-pro'>Duke University</a> (2021-2025), where I had the privilege of being advised by Prof. Kaizhu Huang.",
             "During 2025 Summer, I had the pleasure of working at <a href='https://ai.sony/' class='link-pro'>Sony AI</a> on 3D human generation.",
